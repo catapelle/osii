@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #8b0000, #ff4d4d);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+/* sobre */
+.sobre {
+  width: 320px;
+  height: 210px;
+  background: #b22222;
+  position: relative;
+  cursor: pointer;
+  border-radius: 10px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4); /* sombra grande */
+}
+
+/* solapa */
+.solapa {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ff4d4d;
+  clip-path: polygon(0 0, 50% 60%, 100% 0);
+  transform-origin: top;
+  transition: 0.6s;
+  z-index: 2;
+}
+
+/* carta */
+.carta {
+  position: absolute;
+  width: 260px;
+  height: 170px;
+  background: white;
+  border-radius: 10px;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  transition: 0.6s;
+  z-index: 3;
+
+  /* sombra tipo real */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* cuando se abre */
+.abierto .solapa {
+  transform: rotateX(180deg);
+}
+
+.abierto .carta {
+  transform: translate(-50%, -30%);
+  
+  /* sombra más intensa al salir */
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+</style>
+
+</head>
+<body>
+
+<div class="sobre" onclick="abrir(this)">
+  <div class="solapa"></div>
+  <div class="carta">
+    hola franquito
+  </div>
+</div>
+
+<script>
+function abrir(sobre) {
+  sobre.classList.toggle("abierto");
+}
+</script>
+
+</body>
+</html>
